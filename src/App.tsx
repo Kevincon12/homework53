@@ -1,6 +1,4 @@
 import React, { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
 import AddTaskForm from "./Components/AddTaskForm/AddTaskForm.tsx";
 
@@ -11,18 +9,30 @@ const App = () => {
       {id: 3, text: 'Waatch film'}
   ]);
 
-
   const [currentInput, setCurrentInput] = useState('');
 
   const updateTask: React.ChangeEventHandler<HTMLInputElement> = (e) => {
       setCurrentInput(e.target.value);
   }
 
+  const makeNewTask: () => void = () => {
+      if (!currentInput) return;
+      const newTaskPut = {
+          id: Date.now(),
+          text: currentInput
+      }
+
+      setCurrentTask([...currentTask, newTaskPut]);
+      setCurrentInput('');
+  };
+
   return (
     <>
-        <AddTaskForm>
-
-        </AddTaskForm>
+        <AddTaskForm
+        currentInput={currentInput}
+        updateTask={updateTask}
+        makeNewTask={makeNewTask}
+        ></AddTaskForm>
     </>
   )
 };
