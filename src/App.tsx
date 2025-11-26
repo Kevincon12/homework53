@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import './App.css'
 import AddTaskForm from "./Components/AddTaskForm/AddTaskForm.tsx";
+import Task from "./Components/Task/Task.tsx";
 
 const App = () => {
   const [currentTask, setCurrentTask] = useState([
@@ -26,6 +27,13 @@ const App = () => {
       setCurrentInput('');
   };
 
+  const deleteTask = (id: number) => {
+      const copyCurrentTask = [...currentTask];
+      const index = copyCurrentTask.findIndex((item) => item.id === id);
+      copyCurrentTask.splice(index, 1);
+      setCurrentTask(copyCurrentTask);
+  }
+
   return (
     <>
         <AddTaskForm
@@ -33,6 +41,15 @@ const App = () => {
         updateTask={updateTask}
         makeNewTask={makeNewTask}
         ></AddTaskForm>
+
+        {currentTask.map((task) => (
+            <Task
+                key={task.id}
+                id={task.id}
+                text={task.text}
+                onDelete={() => deleteTask(task.id)}
+            />
+        ))}
     </>
   )
 };
