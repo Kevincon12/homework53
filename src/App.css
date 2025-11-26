@@ -40,3 +40,45 @@
 .mainBtn:hover {
     background: #5b3c1f;
 }
+
+.taskDiv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f7ede2;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(120, 85, 60, 0.12);
+    border: 2px solid #d9b89a;
+    transition: 0.2s;
+}
+
+.taskDiv:hover {
+    background: #f3e3d2;
+    transform: translateY(-1px);
+}
+
+.taskTextInDiv {
+    font-size: 18px;
+    color: #5b3c1f;
+    font-weight: 500;
+    margin: 0;
+}
+
+.btn-delete {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #8b5e34;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-delete:hover {
+    background: #5b3c1f;
+}
+
